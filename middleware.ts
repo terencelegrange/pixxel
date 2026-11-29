@@ -14,7 +14,7 @@ import { NextRequest, NextResponse } from "next/server";
 // "/" is public because it defers to /api/setup/status client-side to decide
 // between /setup (no admin yet) and /login — middleware can't safely
 // preempt that without an extra network round trip.
-const PUBLIC_PATHS = ["/", "/login", "/register", "/setup"];
+const PUBLIC_PATHS = ["/", "/login", "/register", "/setup", "/oauth", "/.well-known"];
 
 function base64urlToUint8Array(input: string): Uint8Array {
   const padded = input.replace(/-/g, "+").replace(/_/g, "/").padEnd(input.length + ((4 - (input.length % 4)) % 4), "=");

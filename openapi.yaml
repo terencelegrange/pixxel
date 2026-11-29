@@ -4510,3 +4510,55 @@ paths:
         '403':
           description: Insufficient role
       security: *id004
+  /api/mcp:
+    post:
+      summary: Streamable HTTP MCP JSON-RPC endpoint
+      tags:
+      - MCP
+      description: 'Requires: OAuth 2.1 Bearer token or Pixxel API key (Admin or Member for write tools)'
+      responses:
+        '200':
+          description: JSON-RPC 2.0 response
+        '401':
+          description: Unauthorized (returns RFC 9728 WWW-Authenticate header)
+  /api/oauth/register:
+    post:
+      summary: OAuth 2.1 Dynamic Client Registration (RFC 7591)
+      tags:
+      - MCP
+      responses:
+        '201':
+          description: Registered client metadata
+        '400':
+          description: Invalid client metadata
+  /api/oauth/authorize:
+    get:
+      summary: Inspect OAuth authorization request and caller session
+      tags:
+      - MCP
+      description: 'Requires: any authenticated user'
+      responses:
+        '200':
+          description: Authenticated session and client info
+        '401':
+          description: Not authenticated
+    post:
+      summary: Approve or deny an OAuth authorization request
+      tags:
+      - MCP
+      description: 'Requires: any authenticated user'
+      responses:
+        '200':
+          description: Redirect URL with authorization code or access_denied
+        '401':
+          description: Not authenticated
+  /api/oauth/token:
+    post:
+      summary: OAuth 2.1 token exchange (authorization_code with PKCE S256 and refresh_token)
+      tags:
+      - MCP
+      responses:
+        '200':
+          description: Access and refresh token response
+        '400':
+          description: Invalid request or grant

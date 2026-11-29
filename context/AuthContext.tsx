@@ -74,12 +74,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const getPostLoginTarget = () => {
+    if (typeof window !== "undefined") {
+      const cb = new URLSearchParams(window.location.search).get("callbackUrl");
+      if (cb && cb.startsWith("/") && !cb.startsWith("//")) return cb;
+    }
+    return "/dashboard";
+  };
+
   const login = useCallback(async (email: string, password: string): Promise<LoginResult> => {
     const result = await loginUser(email, password);
     if (result.status === "ok") {
       storeUser(result.user);
       setUser(result.user);
-      router.push("/dashboard");
+      router.push(getPostLoginTarget());
     }
     return result;
   }, [router]);
@@ -88,7 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const loggedIn = await verifyMfaChallenge(mfaToken, credential);
     storeUser(loggedIn);
     setUser(loggedIn);
-    router.push("/dashboard");
+    router.push(getPostLoginTarget());
   }, [router]);
 
   const register = useCallback(
